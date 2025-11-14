@@ -1,0 +1,32 @@
+Sample JavaFX Code:
+
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.chart.*;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+public class StudentDashboard extends Application {
+@Override
+public void start(Stage stage) {
+stage.setTitle("Student Performance Dashboard");
+
+CategoryAxis xAxis = new CategoryAxis();
+NumberAxis yAxis = new NumberAxis();
+BarChart<String, Number> marksChart = new BarChart<>(xAxis, yAxis);
+
+XYChart.Series<String, Number> series = new XYChart.Series<>();
+series.getData().add(new XYChart.Data<>("Math", 85));
+series.getData().add(new XYChart.Data<>("Science", 78));
+series.getData().add(new XYChart.Data<>("English", 92));
+
+marksChart.getData().add(series);
+
+VBox vbox = new VBox(marksChart);
+Scene scene = new Scene(vbox, 600, 400);
+stage.setScene(scene);
+stage.show();
+}
+
+public static void main(String[] args) { launch(); }
+}
